@@ -22,7 +22,7 @@ is the exact diff.
 
 - Changes are **git commits rebased onto a released upstream tag** — no `.patch` files. `git
   rebase --onto` only replays our commits; it never rewrites upstream history.
-- **GitHub Actions** (`.github/`) builds amd64 → the GitLab registry, with a blocking **license
+- **GitHub Actions** (`.github/`) builds amd64 → the Forgejo registry (`code.digitaledienst.overheid.nl/ecosystem/digichat`), with a blocking **license
   gate** (`license-gate.sh`) proving the image ships only AGPL + Apache code.
 - **Clean Team-Edition build**: no `enterprise` dir, real `BUILD_NUMBER` (not `dev`),
   `PLUGIN_PACKAGES=` empty — all enforced by the build.

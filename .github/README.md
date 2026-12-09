@@ -22,7 +22,10 @@ Everything else is stock upstream. Exact diff: `git range-diff <base-tag> releas
 
 ## Get the image
 
-Public registry: `registry.gitlab.com/digilab.overheid.nl/ecosystem/messaging/digichat`
+Public registry: `code.digitaledienst.overheid.nl/ecosystem/digichat`
+(before 2026-12: `registry.gitlab.com/digilab.overheid.nl/ecosystem/messaging/digichat`; the old tags are copied with the same digests).
+
+Source mirror: <https://code.digitaledienst.overheid.nl/ecosystem/digichat> (pull mirror of this repository).
 
 Tag = `<upstream>-digilab.<rev>-<sha7>` (e.g. `11.7.6-digilab.1`); deploy by digest.
 
