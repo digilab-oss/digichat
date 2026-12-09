@@ -1,19 +1,19 @@
-# DIGILAB: build the clean Team-Edition image, run the license gate, and push to the GitLab
+# DIGILAB: build the clean Team-Edition image, run the license gate, and push to the Forgejo
 # registry. Shared by digichat-build.yml (manual/tag) and digichat-sync.yml (which rebases the
 # tree in place first, then calls this on the working copy). The caller checks out the repo
 # (and, for sync, rebases it) before invoking this.
 name: build-digichat
-description: Build clean digichat TE image, license-gate, and push to the GitLab registry.
+description: Build clean digichat TE image, license-gate, and push to the Forgejo registry.
 
 inputs:
   image:
-    description: Image repository (no tag), e.g. registry.gitlab.com/.../digichat
+    description: Image repository (no tag), e.g. code.digitaledienst.overheid.nl/ecosystem/digichat
     required: true
   registry-user:
-    description: GitLab registry username (deploy token)
+    description: Forgejo registry username (bot user)
     required: true
   registry-token:
-    description: GitLab registry token (write_registry)
+    description: Forgejo registry token (write:package)
     required: true
   push:
     description: Push the image after building
@@ -145,15 +145,15 @@ runs:
           # Use `if`, not `[ … ] && echo`: a false test as the step's last command would make it
           # exit non-zero under `set -e` and fail an otherwise fine no-push run.
           if [ "${{ inputs.push }}" = "true" ]; then
-            echo "::warning::Registry credentials empty; built the image to validate but did not push. Set GITLAB_REGISTRY_USER/GITLAB_REGISTRY_PASSWORD to push."
+            echo "::warning::Registry credentials empty; built the image to validate but did not push. Set FORGEJO_REGISTRY_USER/FORGEJO_REGISTRY_PASSWORD to push."
           fi
         fi
 
-    - name: Log in to the GitLab registry
+    - name: Log in to the Forgejo registry
       if: steps.gate.outputs.push == 'true'
       uses: docker/login-action@v3
       with:
-        registry: registry.gitlab.com
+        registry: code.digitaledienst.overheid.nl
         username: ${{ inputs.registry-user }}
         password: ${{ inputs.registry-token }}
 

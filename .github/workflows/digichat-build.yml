@@ -1,5 +1,5 @@
-# DIGILAB: build the patched Team-Edition image on an amd64 runner and push to the private
-# GitLab registry. No end-to-end tests; we rely on upstream QA. (The inherited Mattermost
+# DIGILAB: build the patched Team-Edition image on an amd64 runner and push to the public
+# Forgejo registry (code.digitaledienst.overheid.nl, organisation ecosystem). No end-to-end tests; we rely on upstream QA. (The inherited Mattermost
 # e2e/CI workflows are gated on repository_owner == 'mattermost' and skip themselves in this
 # fork; disable them in repo Settings → Actions if you want no noise.)
 name: digichat-build
@@ -18,11 +18,12 @@ concurrency:                       # one build per ref; cancel superseded runs
   cancel-in-progress: true
 
 # Required repo secrets (Settings → Secrets and variables → Actions):
-#   GITLAB_REGISTRY_USER: GitLab deploy-token username (e.g. gitlab+deploy-token-NN)
-#   GITLAB_REGISTRY_PASSWORD: that deploy token's value; scope write_registry (+read_registry)
+#   FORGEJO_REGISTRY_USER: the Forgejo bot user ecosystem-registry-bot
+#   FORGEJO_REGISTRY_PASSWORD: its token; scope write:package only. Made and rotated with
+#     forgejo-onboard.sh registry ecosystem (Forgejo runbook registry-push-from-actions.md).
 
 env:
-  IMAGE: registry.gitlab.com/digilab.overheid.nl/ecosystem/messaging/digichat
+  IMAGE: code.digitaledienst.overheid.nl/ecosystem/digichat
 
 jobs:
   build:
@@ -34,5 +35,5 @@ jobs:
       - uses: ./.github/actions/build-digichat
         with:
           image: ${{ env.IMAGE }}
-          registry-user: ${{ secrets.GITLAB_REGISTRY_USER }}
-          registry-token: ${{ secrets.GITLAB_REGISTRY_PASSWORD }}
+          registry-user: ${{ secrets.FORGEJO_REGISTRY_USER }}
+          registry-token: ${{ secrets.FORGEJO_REGISTRY_PASSWORD }}

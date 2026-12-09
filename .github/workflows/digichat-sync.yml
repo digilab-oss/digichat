@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  IMAGE: registry.gitlab.com/digilab.overheid.nl/ecosystem/messaging/digichat
+  IMAGE: code.digitaledienst.overheid.nl/ecosystem/digichat
   BRANCH: ${{ github.ref_name }}   # the branch this run was triggered on (schedule: the default
                                    # branch, release-11.7-digilab; dispatch: the ref you pick).
                                    # Derived rather than hardcoded, so it survives ESR renames.
@@ -131,8 +131,8 @@ jobs:
         uses: ./.github/actions/build-digichat
         with:
           image: ${{ env.IMAGE }}
-          registry-user: ${{ secrets.GITLAB_REGISTRY_USER }}
-          registry-token: ${{ secrets.GITLAB_REGISTRY_PASSWORD }}
+          registry-user: ${{ secrets.FORGEJO_REGISTRY_USER }}
+          registry-token: ${{ secrets.FORGEJO_REGISTRY_PASSWORD }}
 
       - name: Require a pushed image (never move the branch without one)
         if: steps.rebase.outputs.new != '' && steps.build.outputs.pushed != 'true'
