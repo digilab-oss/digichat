@@ -1,5 +1,6 @@
 # DIGILAB: build the patched Team-Edition image on an amd64 runner and push to the public
-# Forgejo registry (code.digitaledienst.overheid.nl, organisation ecosystem). No end-to-end tests; we rely on upstream QA. (The inherited Mattermost
+# Forgejo registry (code.digitaledienst.overheid.nl, organisation ecosystem).
+# No end-to-end tests; we rely on upstream QA. (The inherited Mattermost
 # e2e/CI workflows are gated on repository_owner == 'mattermost' and skip themselves in this
 # fork; disable them in repo Settings → Actions if you want no noise.)
 name: digichat-build
@@ -19,8 +20,9 @@ concurrency:                       # one build per ref; cancel superseded runs
 
 # Required repo secrets (Settings → Secrets and variables → Actions):
 #   FORGEJO_REGISTRY_USER: the Forgejo bot user ecosystem-registry-bot
-#   FORGEJO_REGISTRY_PASSWORD: its token; scope write:package only. Made and rotated with
-#     forgejo-onboard.sh registry ecosystem (Forgejo runbook registry-push-from-actions.md).
+#   FORGEJO_REGISTRY_PASSWORD: its token; scope write:package only.
+#   To rotate: make a new token (Forgejo runbook registry-push-from-actions.md), then set both
+#   secrets here again. The Forgejo script only updates the Forgejo org secrets, not these.
 
 env:
   IMAGE: code.digitaledienst.overheid.nl/ecosystem/digichat
