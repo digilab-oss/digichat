@@ -193,8 +193,11 @@ runs:
         ref='${{ inputs.image }}@${{ steps.build.outputs.digest }}'
         want='${{ steps.v.outputs.build_number }}'   # e.g. 11.7.7-digilab.1 (the Build Number ldflag)
         sha='${{ steps.v.outputs.sha }}'             # the git commit we built (the Build Hash ldflag)
+        # Pull first, with its own limit: the Forgejo registry needs more than 2 minutes to serve
+        # the image, and a pull inside the `docker run` timeout below killed the check (run 48555206499).
+        timeout 900 docker pull --quiet "$ref" || { echo "::error::could not pull $ref from the registry"; exit 1; }
         echo "Reading the compiled build info from the pushed image (the binary, not the tag)..."
-        out="$(timeout 120 docker run --rm --entrypoint mattermost "$ref" version 2>&1 || true)"
+        out="$(timeout 120 docker run --pull never --rm --entrypoint mattermost "$ref" version 2>&1 || true)"
         echo "$out"
         [ -n "$out" ] || { echo "::error::could not run 'mattermost version' from the image"; exit 1; }
         # 1) Build Number must be exactly what we intended — catches a stale/old binary under a new tag.
